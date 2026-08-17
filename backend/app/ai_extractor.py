@@ -14,7 +14,7 @@ import json
 from groq import Groq
 from .schemas import ExtractionResult, RawProject
 
-GROQ_MODEL = os.environ.get("GROQ_MODEL", "llama-3.3-70b-versatile")
+GROQ_MODEL = os.environ.get("GROQ_MODEL", "openai/gpt-oss-120b")
 
 SYSTEM_PROMPT = """You are a strict information-extraction engine for Design Verification (DV) resumes.
 

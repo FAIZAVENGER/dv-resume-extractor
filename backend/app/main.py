@@ -15,9 +15,15 @@ load_dotenv()
 app = FastAPI(title="DV Resume Project Extractor")
 
 frontend_origin = os.environ.get("FRONTEND_ORIGIN", "http://localhost:5173")
+# Matches the stable production URL AND every random Vercel preview URL
+# (e.g. https://dv-resume-extractor-gs9d0gcq6-faizavengers-projects.vercel.app)
+# for the same project, so preview deployments don't get CORS-blocked.
+vercel_preview_regex = r"^https://dv-resume-extractor(-[a-z0-9]+)?(-faizavengers-projects)?\.vercel\.app$"
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[frontend_origin, "http://localhost:5173", "http://127.0.0.1:5173"],
+    allow_origin_regex=vercel_preview_regex,
     allow_methods=["*"],
     allow_headers=["*"],
 )
